@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RiskLens Design System Documentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../src/styles/tokens.css" />
+  <link rel="stylesheet" href="../src/styles/base.css" />
+  <link rel="stylesheet" href="../src/styles/components.css" />
+  <style>
+    :root {
+      --docs-sidebar-w: 260px;
+    }
+    body {
+      display: flex;
+      min-height: 100vh;
+      background: var(--color-surface-base);
+      color: var(--color-text-primary);
+    }
+    .docs-sidebar {
+      width: var(--docs-sidebar-w);
+      background: var(--color-surface-sunken);
+      border-right: 1px solid var(--color-border-default);
+      padding: var(--space-6);
+      position: fixed;
+      top: 0; bottom: 0; left: 0;
+      overflow-y: auto;
+    }
+    .docs-logo {
+      font-size: var(--type-scale-18);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-interactive-primary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin-bottom: var(--space-6);
+    }
+    .docs-logo span { color: var(--color-text-primary); }
+    .docs-nav-group {
+      margin-bottom: var(--space-5);
+    }
+    .docs-nav-title {
+      font-size: var(--type-scale-10);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: var(--letter-spacing-caps);
+      margin-bottom: var(--space-2);
+    }
+    .docs-nav-link {
+      display: block;
+      padding: var(--space-2) var(--space-3);
+      font-size: var(--type-scale-14);
+      color: var(--color-text-secondary);
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      transition: all var(--duration-fast);
+    }
+    .docs-nav-link:hover, .docs-nav-link.active {
+      color: var(--color-text-primary);
+      background: var(--color-surface-hover);
+    }
+    .docs-main {
+      margin-left: var(--docs-sidebar-w);
+      flex: 1;
+      padding: var(--space-8) var(--space-10);
+      max-width: 1100px;
+    }
+    .docs-section {
+      margin-bottom: var(--space-12);
+      scroll-margin-top: var(--space-8);
+    }
+    .docs-title {
+      font-size: var(--type-scale-28);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--space-2);
+    }
+    .docs-subtitle {
+      font-size: var(--type-scale-16);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-6);
+    }
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: var(--space-4);
+      margin-top: var(--space-4);
+    }
+    .swatch-card {
+      background: var(--color-surface-card);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .swatch-color {
+      height: 70px;
+    }
+    .swatch-info {
+      padding: var(--space-3);
+    }
+    .swatch-name {
+      font-size: var(--type-scale-12);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-primary);
+    }
+    .swatch-val {
+      font-family: var(--font-family-mono);
+      font-size: var(--type-scale-10);
+      color: var(--color-text-tertiary);
+    }
+    .type-specimen {
+      background: var(--color-surface-card);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      margin-bottom: var(--space-3);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    .component-spec {
+      background: var(--color-surface-card);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      margin-bottom: var(--space-6);
+    }
+    .component-spec-title {
+      font-size: var(--type-scale-18);
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: var(--space-2);
+    }
+    .component-preview {
+      background: var(--color-surface-sunken);
+      border: 1px solid var(--color-border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--space-6);
+      margin: var(--space-4) 0;
+      display: flex;
+      gap: var(--space-4);
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    pre.code-block {
+      background: var(--color-surface-sunken);
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      font-family: var(--font-family-mono);
+      font-size: var(--type-scale-12);
+      overflow-x: auto;
+      color: var(--color-primitive-blue-300);
+    }
+    .theme-toggle-docs {
+      position: fixed;
+      top: var(--space-4);
+      right: var(--space-6);
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Theme Toggle -->
+  <div class="theme-toggle-docs">
+    <button class="btn btn-secondary" id="docs-theme-toggle">🌙 / ☀️ Toggle Theme</button>
+  </div>
+
+  <!-- Sidebar -->
+  <aside class="docs-sidebar">
+    <div class="docs-logo">Risk<span>Lens</span> DS</div>
+    <div class="docs-nav-group">
+      <div class="docs-nav-title">Overview</div>
+      <a href="#introduction" class="docs-nav-link active">Introduction</a>
+      <a href="#principles" class="docs-nav-link">Design Principles</a>
+      <a href="#accessibility" class="docs-nav-link">Accessibility (WCAG)</a>
+    </div>
+    <div class="docs-nav-group">
+      <div class="docs-nav-title">Design Tokens</div>
+      <a href="#colors" class="docs-nav-link">Color Tokens</a>
+      <a href="#typography" class="docs-nav-link">Typography</a>
+      <a href="#spacing" class="docs-nav-link">Spacing & Grid</a>
+      <a href="#elevation" class="docs-nav-link">Elevation & Shadows</a>
+    </div>
+    <div class="docs-nav-group">
+      <div class="docs-nav-title">Components</div>
+      <a href="#buttons" class="docs-nav-link">Buttons</a>
+      <a href="#metric-cards" class="docs-nav-link">Metric Cards</a>
+      <a href="#data-tables" class="docs-nav-link">Data Tables</a>
+      <a href="#badges" class="docs-nav-link">Badges & Status</a>
+      <a href="#toast" class="docs-nav-link">Toast Notifications</a>
+      <a href="#lottie" class="docs-nav-link">Lottie Animations</a>
+    </div>
+    <div class="docs-nav-group">
+      <div class="docs-nav-title">System Specs</div>
+      <a href="#handoff" class="docs-nav-link">Handoff Tokens (JSON)</a>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="docs-main">
+    <!-- Introduction -->
+    <section id="introduction" class="docs-section">
+      <h1 class="docs-title">RiskLens Design System</h1>
+      <p class="docs-subtitle">Comprehensive documentation for financial risk monitoring components, tokens, and accessibility standards based on the ZeTheta specification.</p>
+    </section>
+
+    <!-- Principles -->
+    <section id="principles" class="docs-section">
+      <h2 class="section-title">Core Principles</h2>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:var(--space-4); margin-top:var(--space-4);">
+        <div class="metric-card">
+          <div class="metric-card-title">1. Dynamic Information Density</div>
+          <div style="font-size:var(--type-scale-14); color:var(--color-text-secondary); margin-top:var(--space-2);">Adaptive layout states tailored for 4 personas: Junior Analyst (guided), Senior PM (high density), CRO (executive), Compliance (audit focus).</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-card-title">2. Accessible Financial Semantics</div>
+          <div style="font-size:var(--type-scale-14); color:var(--color-text-secondary); margin-top:var(--space-2);">Non-pure red/green financial indicators with directional arrows (▲/▼) ensuring colorblind accessibility (Deuteranopia/Protanopia).</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-card-title">3. Strict 8px Spatial Grid</div>
+          <div style="font-size:var(--type-scale-14); color:var(--color-text-secondary); margin-top:var(--space-2);">All component dimensions, margins, and paddings conform to integer multiples of 8px (with 4px sub-grid for fine alignment).</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-card-title">4. High-Performance Motion</div>
+          <div style="font-size:var(--type-scale-14); color:var(--color-text-secondary); margin-top:var(--space-2);">Lottie animations for micro-interactions, CSS keyframes for tick flashes, and 60fps canvas rendering for sparklines.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Color Tokens -->
+    <section id="colors" class="docs-section">
+      <h2 class="section-title">Color System</h2>
+      <p class="docs-subtitle">Primitive and semantic token mapping for Dark and Light mode variants.</p>
+
+      <h3 style="font-size:var(--type-scale-16); margin-top:var(--space-4);">Semantic P&L & Risk Colors</h3>
+      <div class="swatch-grid">
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:var(--color-primitive-teal-400);"></div>
+          <div class="swatch-info"><div class="swatch-name">P&L Positive</div><div class="swatch-val">#18c97e</div></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:var(--color-primitive-crimson-400);"></div>
+          <div class="swatch-info"><div class="swatch-name">P&L Negative</div><div class="swatch-val">#ef4563</div></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:var(--color-primitive-amber-400);"></div>
+          <div class="swatch-info"><div class="swatch-name">Risk Caution</div><div class="swatch-val">#f0b92e</div></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:var(--color-primitive-blue-500);"></div>
+          <div class="swatch-info"><div class="swatch-name">Interactive Blue</div><div class="swatch-val">#3b82f6</div></div>
+        </div>
+      </div>
+
+      <h3 style="font-size:var(--type-scale-16); margin-top:var(--space-6);">Surface Tokens (Dark Theme)</h3>
+      <div class="swatch-grid">
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#0a0e1a;"></div>
+          <div class="swatch-info"><div class="swatch-name">surface-base</div><div class="swatch-val">#0a0e1a</div></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#0f1629;"></div>
+          <div class="swatch-info"><div class="swatch-name">surface-raised</div><div class="swatch-val">#0f1629</div></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:rgba(21, 30, 58, 0.65);"></div>
+          <div class="swatch-info"><div class="swatch-name">surface-card</div><div class="swatch-val">rgba(21,30,58,0.65)</div></div>
+        </div>
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#050816;"></div>
+          <div class="swatch-info"><div class="swatch-name">surface-sunken</div><div class="swatch-val">#050816</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Typography -->
+    <section id="typography" class="docs-section">
+      <h2 class="section-title">Typography System</h2>
+      <p class="docs-subtitle">Inter (Sans-Serif) for UI hierarchy, JetBrains Mono for tabular financial numbers.</p>
+
+      <div class="type-specimen">
+        <span style="font-size:var(--type-scale-32); font-weight:var(--font-weight-bold);">Hero Display — 32px</span>
+        <span class="mono">--type-scale-32 (2.0rem)</span>
+      </div>
+      <div class="type-specimen">
+        <span style="font-size:var(--type-scale-28); font-weight:var(--font-weight-bold); font-family:var(--font-family-mono); font-variant-numeric:tabular-nums;">$4,850,230.00 — 28px Tabular</span>
+        <span class="mono">--type-scale-28 (1.75rem)</span>
+      </div>
+      <div class="type-specimen">
+        <span style="font-size:var(--type-scale-24); font-weight:var(--font-weight-semibold);">Page Title — 24px</span>
+        <span class="mono">--type-scale-24 (1.5rem)</span>
+      </div>
+      <div class="type-specimen">
+        <span style="font-size:var(--type-scale-16); font-weight:var(--font-weight-medium);">Widget / Card Header — 16px</span>
+        <span class="mono">--type-scale-16 (1.0rem)</span>
+      </div>
+      <div class="type-specimen">
+        <span style="font-size:var(--type-scale-14);">Body Text / Secondary — 14px</span>
+        <span class="mono">--type-scale-14 (0.875rem)</span>
+      </div>
+      <div class="type-specimen">
+        <span style="font-size:var(--type-scale-12); color:var(--color-text-tertiary);">Label / Micro-copy — 12px</span>
+        <span class="mono">--type-scale-12 (0.75rem)</span>
+      </div>
+    </section>
+
+    <!-- Components: Buttons -->
+    <section id="buttons" class="docs-section">
+      <h2 class="section-title">Button Components</h2>
+      <div class="component-spec">
+        <div class="component-spec-title">Button Variants</div>
+        <div class="component-preview">
+          <button class="btn btn-primary">Primary Action</button>
+          <button class="btn btn-secondary">Secondary Action</button>
+          <button class="btn btn-danger">Danger Action</button>
+          <button class="btn btn-ghost">Ghost Button</button>
+          <button class="btn btn-primary btn-sm">Small Button</button>
+        </div>
+        <pre class="code-block">&lt;button class="btn btn-primary"&gt;Primary Action&lt;/button&gt;
+&lt;button class="btn btn-secondary"&gt;Secondary Action&lt;/button&gt;
+&lt;button class="btn btn-danger"&gt;Danger Action&lt;/button&gt;</pre>
+      </div>
+    </section>
+
+    <!-- Components: Metric Cards -->
+    <section id="metric-cards" class="docs-section">
+      <h2 class="section-title">Metric Cards</h2>
+      <div class="component-spec">
+        <div class="component-spec-title">Financial Metric KPI Card</div>
+        <div class="component-preview" style="display:grid; grid-template-columns: 1fr 1fr; width:100%;">
+          <div class="metric-card">
+            <div class="metric-card-header">
+              <span class="metric-card-title">Total VaR (95%)</span>
+              <span class="tooltip-icon" title="Value at Risk">ⓘ</span>
+            </div>
+            <div class="metric-card-value">$4,850,230</div>
+            <div class="metric-card-change change-increase">
+              <span>▲ +$120,400</span>
+              <span>vs yesterday</span>
+            </div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-card-header">
+              <span class="metric-card-title">P&L Today</span>
+              <span class="tooltip-icon">ⓘ</span>
+            </div>
+            <div class="metric-card-value" style="color:var(--color-semantic-pnl-positive);">+$1,250,400</div>
+            <div class="metric-card-change change-decrease">
+              <span>▼ +1.42%</span>
+              <span>vs benchmark</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Handoff Spec JSON -->
+    <section id="handoff" class="docs-section">
+      <h2 class="section-title">Developer Handoff JSON Tokens</h2>
+      <div class="component-spec">
+        <pre class="code-block">{
+  "name": "RiskLens Design Tokens",
+  "version": "2.0.0",
+  "tokens": {
+    "color": {
+      "pnl": {
+        "positive": { "value": "#18c97e", "type": "color" },
+        "negative": { "value": "#ef4563", "type": "color" }
+      },
+      "surface": {
+        "base": { "value": "#0a0e1a", "type": "color" },
+        "card": { "value": "rgba(21, 30, 58, 0.65)", "type": "color" }
+      }
+    },
+    "space": {
+      "gridBase": { "value": "8px", "type": "dimension" },
+      "touchTarget": { "value": "44px", "type": "dimension" }
+    }
+  }
+}</pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('docs-theme-toggle').addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+    });
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('.docs-nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        document.querySelectorAll('.docs-nav-link').forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
