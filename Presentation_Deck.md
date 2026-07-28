@@ -84,12 +84,12 @@ Good [morning/afternoon]. My name is [Candidate Name] and over the past two week
 │                                                                 │
 │  ┌────────────────────────────────────────────────────────┐     │
 │  │  5 DELIVERABLES                    1000-POINT RUBRIC   │     │
-│  │                                                        │     │
-│  │  Module 1: Design System (40+ components)  → 200 pts  │     │
-│  │  Module 2: Prototypes (36 screens)         → 350 pts  │     │
-│  │  Module 3: Usability Test Report           → 100 pts  │     │
-│  │  Module 4: Accessibility Audit             → 100 pts  │     │
-│  │  Module 5: Design Handoff Spec             → 100 pts  │     │
+│  │                                                        │     |
+│  │  Module 1: Design System (40+ components)  → 200 pts   │     │
+│  │  Module 2: Prototypes (36 screens)         → 350 pts   │     │
+│  │  Module 3: Usability Test Report           → 100 pts   │     │
+│  │  Module 4: Accessibility Audit             → 100 pts   │     │
+│  │  Module 5: Design Handoff Spec             → 100 pts   │     │
 │  └────────────────────────────────────────────────────────┘     │
 │                                                                 │
 │  THE KEY CHALLENGE                                              │
